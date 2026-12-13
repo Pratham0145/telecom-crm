@@ -1,0 +1,90 @@
+[
+  {
+    "id": "network_sop_001",
+    "issue": "No Network Signal",
+    "keywords": ["no signal", "no network", "network not working", "weak signal", "no bars"],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Check Airplane Mode",
+        "instruction": "Could you please check whether Airplane Mode is enabled? If it is ON, turn it OFF."
+      },
+      {
+        "step": 2,
+        "title": "Restart Device",
+        "instruction": "Please restart your mobile phone. Once it turns back on, check your network again."
+      },
+      {
+        "step": 3,
+        "title": "Reinsert SIM",
+        "instruction": "Please remove the SIM card, wait about 30 seconds, then insert it back securely. Check the signal once the phone detects the SIM."
+      },
+      {
+        "step": 4,
+        "title": "Manual Network Selection",
+        "instruction": "Go to Settings \u2192 Mobile Network \u2192 Network Operators, disable Automatic, and choose your operator manually."
+      },
+      {
+        "step": 5,
+        "title": "Test SIM in Another Device",
+        "instruction": "Please insert your SIM card into another phone, if available. Does the SIM work there?"
+      }
+    ],
+    "fallback_action": {
+      "type": "create_ticket",
+      "message": "Since the SIM is also not working in another phone, the issue appears to be related to the network or SIM. Would you like me to create a support ticket for further investigation?"
+    }
+  },
+  {
+    "id": "data_sop_001",
+    "issue": "Mobile Data Not Working",
+    "keywords": ["data not working", "internet not working", "no internet", "mobile data slow", "data issue"],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Check Mobile Data Toggle",
+        "instruction": "Please check that Mobile Data is switched ON in your quick settings panel."
+      },
+      {
+        "step": 2,
+        "title": "Check APN Settings",
+        "instruction": "Go to Settings \u2192 Mobile Network \u2192 Access Point Names and confirm the correct APN for your operator is selected."
+      },
+      {
+        "step": 3,
+        "title": "Toggle Airplane Mode",
+        "instruction": "Turn Airplane Mode ON, wait 10 seconds, then turn it OFF. This refreshes your data connection."
+      },
+      {
+        "step": 4,
+        "title": "Restart Device",
+        "instruction": "Please restart your mobile phone and try browsing again."
+      }
+    ],
+    "fallback_action": {
+      "type": "create_ticket",
+      "message": "This may be a network-side data issue on our end. Would you like me to create a support ticket for our data team to investigate?"
+    }
+  },
+  {
+    "id": "billing_sop_001",
+    "issue": "Unexpected Billing Charge",
+    "keywords": ["billing issue", "wrong charge", "extra charge", "bill is high", "unexpected charge"],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Review Recent Usage",
+        "instruction": "Please check your usage summary in the app under Billing \u2192 Usage History for any add-on purchases or roaming charges."
+      },
+      {
+        "step": 2,
+        "title": "Check Active Subscriptions",
+        "instruction": "Go to Billing \u2192 Active Add-ons and confirm no unwanted subscription (e.g. content packs) is active."
+      }
+    ],
+    "fallback_action": {
+      "type": "create_ticket",
+      "message": "I couldn't identify the source of the charge from usage records. Would you like me to create a billing dispute ticket for our finance team to review?"
+    }
+  }
+]

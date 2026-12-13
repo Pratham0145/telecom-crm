@@ -1,0 +1,30 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# Agent orchestration
+langgraph
+langchain-core>=1.5
+
+# LLM (Groq — free tier).  The 0.x package is incompatible with
+# langchain-core 1.5+.
+langchain-groq>=1.0,<2.0
+groq>=0.11
+
+# RAG: talks to Redis Stack's RediSearch module directly (no extra vectorstore lib needed).
+# Pinned: redis>=6 renamed redis.commands.search.indexDefinition -> index_definition,
+# which would break the import in app/rag/redis_store.py. If you upgrade redis-py,
+# update that import to match.
+redis==5.0.8
+
+# Local embeddings (no API key needed, runs on CPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+# Transformers 5 requires PyTorch 2.6+, while this image deliberately uses
+# the smaller CPU-only PyTorch 2.5.1 build. Keep this compatible trio pinned.
+transformers==4.57.6
+sentence-transformers==5.1.2
+
+# Utilities
+numpy==1.26.4

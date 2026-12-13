@@ -1,0 +1,36 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, and test artifacts
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Downloaded models and package/tool caches
+cache*/
+.cache/
+.huggingface/
+pip-cache/
+
+# JavaScript dependencies and build outputs
+node_modules/
+dist/
+build/
+
+# Local services and runtime files
+*.log
+*.sqlite3
+*.db
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  redis-stack:
+    image: redis/redis-stack:7.4.0-v2
+    ports:
+      - "6379:6379"   # Redis
+      - "8001:8001"   # RedisInsight UI — browse the vector index visually
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://redis-stack:6379
+      - HF_HOME=/models
+    depends_on:
+      redis-stack:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+      - embedding-model-cache:/models
+
+volumes:
+  redis-data:
+  embedding-model-cache:

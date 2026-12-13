@@ -1,0 +1,11 @@
+# Do not bake local environments, caches, or secrets into the API image.
+.env
+.git
+.gitignore
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+cache*/
+tests/
+.pytest_cache/
